@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赵云nb</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #000;
+            overflow: hidden;
+            font-family: "微软雅黑", sans-serif;
+        }
+        .popup {
+            position: absolute;
+            padding: 12px 16px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.4s ease-out;
+            z-index: 1;
+            cursor: pointer;
+            transition: z-index 0.3s;
+            overflow: hidden;
+            word-wrap: break-word;
+            white-space: normal;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: auto;
+            height: auto;
+        }
+        @media (min-width: 768px) {
+            .popup {
+                padding: 20px 28px;
+            }
+            .popup .mainText {
+                font-size: 16px !important;
+            }
+            .popup .customText {
+                font-size: 11px !important;
+                bottom: 8px !important;
+                right: 12px !important;
+            }
+            .popup .close {
+                width: 20px !important;
+                height: 20px !important;
+                line-height: 20px !important;
+                font-size: 14px !important;
+            }
+        }
+        .popup .close {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 14px;
+            height: 14px;
+            line-height: 14px;
+            text-align: center;
+            font-size: 11px;
+            color: #fff;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+        }
+        .popup .mainText {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #333;
+            line-height: 1.5;
+            min-width: 80px;
+            min-height: 30px;
+        }
+        /* 固定自定义文案：右下角半透明小字体 */
+        .popup .customText {
+            position: absolute;
+            bottom: 6px;
+            right: 8px;
+            font-size: 9px;
+            color: #333;
+            opacity: 0.6;
+            line-height: 1.2;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 120+条暖心主文案
+        const 暖心主文案 = [
+            "天气冷啦，记得裹紧小被子，做个暖暖的梦哦~",
+            "寒风起啦，给自己冲杯热可可，甜到心里呀~",
+            "降温啦，愿你的世界永远有温暖的角落~",
+            "冬天来啦，把不开心冻起来，让快乐升温~",
+            "穿暖一点啦，笑甜一点啦，日子美一点啦~",
+            "天冷啦，愿有人为你添衣，有人听你碎碎念~",
+            "寒意浓啦，记得拥抱身边的温暖，别孤单~",
+            "降温啦，吃碗热汤面，温暖从胃到心~",
+            "冬天来啦，愿你有暖阳，有热饮，有牵挂~",
+            "天冷啦，把生活过成温暖的模样~",
+            "寒风萧萧，愿你温暖常相伴~",
+            "冬天来啦，愿你的小日子充满小确幸~",
+            "降温啦，收藏美好，温暖过冬~",
+            "天冷啦，别忘给自己一个温暖的微笑~",
+            "寒意来啦，愿你心中有光，不畏严寒~",
+            "冬天来啦，煮一壶热酒，暖身更暖心~",
+            "天冷啦，有你在就很暖~",
+            "降温啦，别让寒冷偷走你的笑容~",
+            "冬天来啦，愿你被温柔与暖意包围~",
+            "天冷啦，给自己一个大大的拥抱吧~",
+            "寒意浓啦，记得好好爱自己~",
+            "冬天来啦，愿你脚下有远方，身边有温暖~",
+            "降温啦，把烦恼都冻住，只留快乐~",
+            "天冷啦，做个温暖的人，暖自己也暖别人~",
+            "冬天来啦，愿你每一刻都有小温暖~",
+            "降温啦，喝杯热茶，看本好书，享受慢时光~",
+            "天冷啦，愿你的心永远热乎乎的~",
+            "冬天来啦，别错过路边的烤红薯和热板栗~",
+            "降温啦，记得对自己好一点~",
+            "天冷啦，愿你有人疼，有人爱，有人暖~",
+            "冬天来啦，把日子过成诗，温暖又治愈~",
+            "降温啦，愿你在寒冷里找到属于自己的热望~",
+            "天冷啦，给自己织个梦，温暖又绵长~",
+            "冬天来啦，愿你眼底有光，心中有暖~",
+            "降温啦，别让坏情绪趁冷而入~",
+            "天冷啦，做自己的小太阳，发光又发热~",
+            "别熬夜～ 早点休息，身体才是最重要的呀~",
+            "今天开心吗？不管怎样，都要好好爱自己~",
+            "累了就歇会儿，不用逼自己一直往前走~",
+            "记得吃早餐哦，暖胃又暖心~",
+            "今天也要元气满满，加油呀！",
+            "偶尔偷懒没关系，快乐才是第一要务~",
+            "你真的很棒，别再否定自己啦~",
+            "多喝热水，不是敷衍，是真心的关心~",
+            "遇到不开心的事，就大声喊出来，会轻松很多~",
+            "今天也要好好吃饭，好好睡觉，好好生活~",
+            "你值得被温柔对待，包括你自己~",
+            "别焦虑，一切都会慢慢好起来的~",
+            "天气转凉，记得给生活加点甜~",
+            "难过的时候，想想那些爱你的人呀~",
+            "给自己一点时间，慢慢来，不着急~",
+            "今天的风有点冷，但你的笑容很暖~",
+            "别硬扛，累了就说，有人愿意听你说~",
+            "吃点甜的吧，甜食能治愈一切不开心~",
+            "愿你每天都能被小美好包围~",
+            "冬天的阳光很珍贵，记得多晒晒太阳~",
+            "别纠结过去，好好把握当下才最重要~",
+            "你笑起来真好看，要多笑哦~",
+            "天冷啦，记得给家人打个电话问声好~",
+            "今天也很喜欢你，对自己说一声~",
+            "遇到困难别退缩，你比自己想象中更强大~",
+            "晚上盖好被子，别踢被子啦~",
+            "愿你冬天有衣暖身，四季有人暖心~",
+            "别太在意别人的眼光，做自己就好~",
+            "累了就放空自己，什么都不用想~",
+            "今天的你，也在努力生活，真了不起~",
+            "天气冷啦，适合窝在沙发上看一部喜欢的剧~",
+            "别让遗憾留在心里，想做的事就去做~",
+            "你是独一无二的，要好好爱自己呀~",
+            "天冷啦，记得带个保温杯出门~",
+            "今天也要保持好心情，不被坏情绪影响~",
+            "难过的时候，就抱抱自己，给自己力量~",
+            "愿你冬天不冷，心里有光~",
+            "别熬夜刷手机啦，眼睛会累的~",
+            "今天的你，也很棒，继续加油~",
+            "吃一碗热乎的粥，温暖整个冬天~",
+            "别攀比，每个人都有自己的节奏~",
+            "你值得拥有所有的美好，别怀疑~",
+            "天冷啦，记得穿厚一点，别感冒啦~",
+            "今天也要对自己好一点，不委屈自己~",
+            "遇到开心的事，就分享给身边的人吧~",
+            "愿你每天都能睡个好觉，做个好梦~",
+            "冬天的夜晚很长，适合用来思念和期待~",
+            "别焦虑未来，做好现在，未来自然会来~",
+            "你真的很优秀，要多肯定自己~",
+            "天冷啦，记得涂护手霜，保护好自己的小手~",
+            "今天的你，也在闪闪发光呀~",
+            "别硬撑着，偶尔脆弱一下也没关系~",
+            "吃点喜欢的零食，犒劳一下辛苦的自己~",
+            "愿你冬天有暖阳，四季有花香~",
+            "别忘啦，你也是别人的小太阳~",
+            "天冷啦，记得关好窗户，别让冷风进来~",
+            "今天也要好好爱这个世界，爱自己~",
+            "遇到不开心的事，就去散散步，看看风景~",
+            "你笑起来的时候，整个世界都亮了~",
+            "别熬夜啦，明天还要元气满满地生活呢~",
+            "天冷啦，愿你身边有温暖，心中有热爱~",
+            "你值得被全世界温柔以待，别忘记~",
+            "累了就回家，家永远是你的避风港~",
+            "今天的你，也很努力，值得被表扬~",
+            "冬天的火锅最治愈，约上朋友吃一顿吧~",
+            "别太苛刻自己，偶尔放松一下很重要~",
+            "愿你每天都能拥有简单的快乐~",
+            "今天也要多喝水，身体棒棒的~",
+            "别偷懒，记得运动一下，增强免疫力~",
+            "阳光正好，心情也要正好~",
+            "你比你想象中更勇敢，加油~",
+            "今天的小确幸，你发现了吗？",
+            "别抱怨，生活处处有惊喜~",
+            "愿你被世界温柔以待，平安喜乐~",
+            "天冷啦，给自己买件新衣服吧~",
+            "今天也要做个快乐的小迷糊~",
+            "别纠结细节，放过自己也放过别人~",
+            "你是我的小幸运，也是自己的幸运星~",
+            "天冷啦，记得喝碗姜汤驱驱寒~"
+        ];
+
+        const colors = [
+            "rgba(255, 160, 122, 0.9)",
+            "rgba(240, 128, 128, 0.9)",
+            "rgba(255, 228, 181, 0.9)",
+            "rgba(221, 160, 221, 0.9)",
+            "rgba(152, 251, 152, 0.9)",
+            "rgba(173, 216, 230, 0.9)",
+            "rgba(255, 218, 185, 0.9)",
+            "rgba(203, 186, 255, 0.9)"
+        ];
+
+        let popupCount = 0;
+        const fixedCustomText = "小瑶天天开心"; // 固定自定义文案
+
+        // 页面加载完成后立即开始生成弹窗
+        window.onload = function() {
+            createPopup();
+            setInterval(createPopup, 600);
+        };
+
+        function createPopup() {
+            const popup = document.createElement("div");
+            popup.className = "popup";
+            popup.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+            // 关闭按钮
+            const closeBtn = document.createElement("div");
+            closeBtn.className = "close";
+            closeBtn.innerText = "×";
+            closeBtn.onclick = () => {
+                popup.remove();
+                popupCount--;
+            };
+
+            // 主文案
+            const mainText = document.createElement("div");
+            mainText.className = "mainText";
+            mainText.innerText = 暖心主文案[Math.floor(Math.random() * 暖心主文案.length)];
+
+            // 固定自定义文案（右下角半透明小字体）
+            const customTextEl = document.createElement("div");
+            customTextEl.className = "customText";
+            customTextEl.innerText = fixedCustomText;
+
+            popup.appendChild(closeBtn);
+            popup.appendChild(mainText);
+            popup.appendChild(customTextEl);
+
+            // 动态获取弹窗尺寸，确保文案完整
+            document.body.appendChild(popup);
+            const popupWidth = popup.offsetWidth;
+            const popupHeight = popup.offsetHeight;
+
+            // 贴边随机位置，无溢出
+            const screenW = window.innerWidth;
+            const screenH = window.innerHeight;
+            const x = Math.floor(Math.random() * (screenW - popupWidth + 1));
+            const y = Math.floor(Math.random() * (screenH - popupHeight + 1));
+
+            popup.style.left = `${x}px`;
+            popup.style.top = `${y}px`;
+
+            // 层级控制
+            if (popupCount >= 25) {
+                popup.style.zIndex = popupCount - 24;
+            }
+
+            popupCount++;
+        }
+    </script>
+</body>
+</html>
